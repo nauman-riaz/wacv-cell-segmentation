@@ -34,9 +34,9 @@ SAM 3 draws the masks. We keep its weights fixed. In this example, 154 masks pas
 
 Qwen sees the original image, this overlay and the remaining budget. Look at the gaps near the center. It places 34 points in a single action.
 
-**1:08–1:17**  *Reveal only the masks that the system accepted.*
+**1:08–1:17**  *Point to the outlines in the central gap.*
 
-Some prompts fail to produce a useful mask. We keep 23 new masks alongside the first 154.
+Those 34 points give us 23 new masks. The peach outlines show where SAM 3 added them.
 
 **1:17–1:25**  *Show the final action.*
 
@@ -48,9 +48,9 @@ That brings us to 177. The policy stops here, with two actions still available.
 
 Now compare that with a much sparser field. The same policy chooses just four points on the left.
 
-**1:35–1:44**  *Reveal new masks in peach.*
+**1:35–1:44**  *Compare the outlined additions in both images.*
 
-Three of those points add masks. How much work the policy does depends on what the first pass missed.
+Those four points add three masks. The policy adapts to what the first pass missed.
 
 ## 5. How masks become demonstrations
 
@@ -82,7 +82,7 @@ Cells can look very different under another microscope. We train and select the 
 
 **3:02–3:13**  *Start with the three source-trained baselines.*
 
-We match individual cells at an IoU threshold of point five. CellSAM leads the baselines with an AP of point three zero.
+We match masks to cells one to one at an IoU of at least point five. CellSAM leads the baselines at point three zero.
 
 **3:13–3:20**  *Add the supervised policy.*
 

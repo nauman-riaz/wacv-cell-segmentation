@@ -52,15 +52,19 @@ Now compare that with a much sparser field. The same policy chooses just four po
 
 Those four points add three masks. The policy adapts to what the first pass missed.
 
-## 5. How masks become demonstrations
+## 5. How the oracle teaches the policy where to point
 
-**1:44–1:58**  *Explain why annotated masks alone do not tell us what to click.*
+**1:44–1:53**  *Pause on the dark cell in the center before revealing the annotation.*
 
-Where do the training examples come from? We have annotated cells, but nobody recorded the clicks. So we build an oracle that can see the annotations and test prompts with SAM 3.
+Where do the training clicks come from? Look at the yeast cell in the center. SAM 3 missed it.
 
-**1:58–2:13**  *Show the five points and their effect in the yeast image.*
+**1:53–2:02**  *Trace the dashed boundary, then point to the orange dot.*
 
-In this yeast image, the oracle finds five useful points and takes the prediction from 68 masks to 73. We save the observations and actions. The policy never sees the ground truth.
+During training, the oracle can see the annotated boundary. It picks a point inside that cell and prompts SAM 3.
+
+**2:02–2:13**  *Show the new mask and explain what the policy gets to see.*
+
+The new mask improves the score, so we keep this click as a training example. The policy learns to predict it without seeing the annotation.
 
 ## 6. Imitation and reward-based learning
 

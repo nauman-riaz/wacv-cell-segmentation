@@ -6,108 +6,120 @@ The times are rehearsal targets. Advance manually at each new cue. Only the plai
 
 ## 1. Learning adaptive prompting policies
 
-**0:00–0:12**  *Introduce yourself, then look at the cells on the right.*
+**0:00–0:12**  *Start with a single click, then ask whether it can transfer.*
 
-Hi, I’m Nauman Riaz from DFKI and RPTU. We asked whether a model can learn to prompt a frozen segmenter on unfamiliar microscopy images.
+In microscopy, a single click can help a segmentation model find a cell it missed. Can we teach another model where to click, even on images it’s never seen before?
 
 ## 2. Where would you point?
 
-**0:12–0:22**  *Give the audience a moment to find a gap.*
+**0:12–0:22**  *Give the audience time to look for an unmarked cell.*
 
 Imagine you want a separate mask for every cell. The colored cells already have one. Where would you point next?
 
-**0:22–0:34**  *Reveal the points on the unmarked cells.*
+**0:22–0:32**  *Reveal the points on the unmarked cells.*
 
-You’d probably click on a cell the model missed. But doing that by hand across thousands of images gets expensive. Can we teach a model that judgment?
+You’d probably click on a cell with no color. Now imagine doing that by hand across thousands of images. We want a model to make that decision for us.
 
 ## 3. How Qwen3-VL prompts SAM 3
 
-**0:34–0:46**  *Point out the two overlapping boxes on the right of the image.*
+**0:32–0:44**  *Point out the two overlapping boxes on the right.*
 
-We use Qwen3-VL as the policy. Here it starts with the word “cell” and two positive boxes that show SAM 3 what to look for.
+We use a vision-language model, Qwen3-VL, to choose the prompts. Here, it sends SAM 3 the word “cell” and the two overlapping boxes on the right.
 
-**0:46–0:55**  *Show the first set of masks.*
+**0:44–0:52**  *Show the first accepted masks.*
 
-SAM 3 draws the masks. We keep its weights fixed. In this example, 154 masks pass our acceptance checks.
+SAM 3 draws the masks. We keep its weights fixed. In this image, 154 masks pass our checks.
 
-**0:55–1:08**  *Show the policy’s actual point coordinates.*
+**0:52–1:04**  *Direct attention to the central gaps and the 34 points.*
 
-Qwen sees the original image, this overlay and the remaining budget. Look at the gaps near the center. It places 34 points in a single action.
+Qwen sees the original image, the mask overlay, and how many actions it has left. Notice the gaps near the center. In a single action, it places 34 points.
 
-**1:08–1:17**  *Point to the outlines in the central gap.*
+**1:04–1:12**  *Follow the peach outlines around the new masks.*
 
-Those 34 points give us 23 new masks. The peach outlines show where SAM 3 added them.
+The peach outlines show where SAM 3 added new masks. Those 34 points gave us 23 more masks.
 
-**1:17–1:25**  *Show the final action.*
+**1:12–1:20**  *Explain why the action budget need not be exhausted.*
 
-That brings us to 177. The policy stops here, with two actions still available.
+That brings the total to 177. The policy stops here, with two actions still available.
 
 ## 4. The policy adapts to each field
 
-**1:25–1:35**  *Compare the sparse left image with the dense right image.*
+**1:20–1:30**  *Identify both examples as SFT, then compare the left and right fields.*
 
-Now compare that with a much sparser field. The same policy chooses just four points on the left.
+Both examples use our supervised policy. In the sparse field on the left, it chooses just four points instead of 34.
 
-**1:35–1:44**  *Compare the outlined additions in both images.*
+**1:30–1:37**  *Compare the outlined additions.*
 
-Those four points add three masks. The policy adapts to what the first pass missed.
+Those four points add three masks. The number of clicks depends on what the first pass missed.
 
 ## 5. How the oracle teaches the policy where to point
 
-**1:44–1:53**  *Pause on the dark cell in the center before revealing the annotation.*
+**1:37–1:45**  *Pause on the dark cell in the center.*
 
-Where do the training clicks come from? Look at the yeast cell in the center. SAM 3 missed it.
+So how do we teach the policy where to point? Look at the dark yeast cell in the center. SAM 3 missed it.
 
-**1:53–2:02**  *Trace the dashed boundary, then point to the orange dot.*
+**1:45–1:56**  *Trace the dashed annotation, then indicate the orange point.*
 
-During training, the oracle can see the annotated boundary. It picks a point inside that cell and prompts SAM 3.
+The dashed line shows the annotated cell boundary. During training, a program we call the oracle uses that outline to place a point inside the cell.
 
-**2:02–2:13**  *Show the new mask and explain what the policy gets to see.*
+**1:56–2:09**  *Explain how the recovered mask gives a training example.*
 
-The new mask improves the score, so we keep this click as a training example. The policy learns to predict it without seeing the annotation.
+With that one point, SAM 3 recovers the cell. The score improves, so we keep the click as a training example. The policy learns to predict that point without seeing the annotation.
 
 ## 6. Imitation and reward-based learning
 
-**2:13–2:24**  *Name the first stage, SFT.*
+**2:09–2:18**  *Connect the previous oracle point to supervised fine-tuning.*
 
-First, we fine-tune Qwen to imitate the oracle using over 23,000 decisions. That gives the policy a starting point.
+First comes supervised fine-tuning, or SFT. Qwen learns to imitate the oracle using over 23,000 decisions.
 
-**2:24–2:44**  *Explain the reward in terms of individual cells.*
+**2:18–2:24**  *Follow the branches from one training image to eight prompt sequences.*
 
-Then we use GRPO. The policy tries eight prompt sequences on the same image. We favor sequences with higher rewards within that group. Points earn a reward for improving cell matches, and each point costs a little. Only the Qwen adapters change.
+Then we use GRPO. The policy tries eight prompt sequences on the same image.
+
+**2:24–2:30**  *Reveal the total rewards. The equation applies to point actions.*
+
+Better matches between masks and cells earn a reward, and each point has a small cost.
+
+**2:30–2:35**  *Compare the sequences with the mean. Mint marks the four above it.*
+
+We add up the rewards and favor sequences that score above the group average.
+
+**2:35–2:40**  *Point out which parameters change and which stay frozen.*
+
+Only Qwen’s adapters change. SAM 3 stays frozen.
 
 ## 7. A held-out test on LIVECell
 
-**2:44–3:02**  *Move from the varied source examples to the target image.*
+**2:40–2:58**  *Move from the varied source examples to the held-out target.*
 
-Cells can look very different under another microscope. We train and select the policy on ten source datasets, then test it on 1,512 phase-contrast images from LIVECell. We never use LIVECell for training or checkpoint selection.
+How well does this transfer to a new dataset? We train and select the policy on ten source datasets. Then we test it on 1,512 phase-contrast images from LIVECell. We never use LIVECell for training or model selection.
 
 ## 8. Instance segmentation on LIVECell
 
-**3:02–3:13**  *Start with the three source-trained baselines.*
+**2:58–3:10**  *Use the Cellpose definition of AP. Start with the three source-trained baselines.*
 
-We match masks to cells one to one at an IoU of at least point five. CellSAM leads the baselines at point three zero.
+We use Cellpose-style AP. We match masks to cells one to one, at an IoU of at least 50 percent. CellSAM leads the baselines at 0.299.
 
-**3:13–3:20**  *Add the supervised policy.*
+**3:10–3:15**  *Add the supervised policy.*
 
-Imitating the oracle alone brings us to point three nine.
+Imitating the oracle alone brings us to 0.389.
 
-**3:20–3:30**  *Reveal the additional gain from GRPO.*
+**3:15–3:25**  *Emphasize the 8.85-point gain over supervised imitation.*
 
-With GRPO, we reach point four seven seven. Both policies use exactly the same frozen SAM 3.
+GRPO adds nearly nine AP50 points over imitation alone. Both policies use the same frozen SAM 3.
 
 ## 9. What changes after GRPO?
 
-**3:30–3:39**  *Use the stricter AP threshold to explain the gain.*
+**3:25–3:34**  *Use the stricter overlap threshold to explain the gain.*
 
-At the stricter overlap threshold, AP rises from point two zero to point three two. F1 improves too.
+At 75 percent IoU, the score rises from 0.20 to 0.32. F1 improves too.
 
-**3:39–3:50**  *Acknowledge the trade-off.*
+**3:34–3:45**  *Acknowledge the trade-off in foreground Dice.*
 
-Foreground Dice drops slightly. The gains are in separating individual cells. The policy can add a mask, but it can’t undo a merge.
+Foreground Dice drops slightly. We get better matches for individual cells, but the policy has a limit. It can add a mask. It can’t split a merged one.
 
 ## 10. Learning to prompt a frozen segmenter
 
-**3:50–4:00**  *Finish here. The next slide requires Q for questions.*
+**3:45–4:00**  *Pause on the closing contacts. Press Q only for discussion.*
 
-So, on LIVECell, learning where to point improved cell segmentation while SAM 3 stayed frozen. Thank you.
+Our results show that a model can learn where to point, transfer that skill to an unseen dataset, and improve cell segmentation without changing a single weight in SAM 3. Thank you.

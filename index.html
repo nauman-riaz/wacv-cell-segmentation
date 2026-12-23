@@ -87,7 +87,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offse
 .log .action:not(.focus){opacity:.82}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:43px}
 .duo figcaption{display:flex;align-items:baseline;justify-content:space-between;font:38px/1.1 var(--serif);margin-bottom:15px}
-.duo figcaption small{font:21px var(--sans);color:var(--quiet);margin-left:7px}
 .duo figcaption strong{font:700 26px var(--sans);color:var(--peach);display:grid}
 .duo figcaption strong span,.key span:not(:first-child){grid-area:1/1;text-align:right}
 .key{margin:18px auto 0;display:grid;grid-template-columns:auto auto;column-gap:35px;width:max-content;font-size:22px;color:var(--quiet)}
@@ -177,18 +176,17 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offse
 .bar:last-child .value{color:var(--mint)}
 .results .gain{margin-top:25px;font:35px/1.18 var(--serif);margin-left:257px}
 .gain strong{font:italic 43px/1 var(--serif);color:var(--mint);margin-right:7px}
-.trade-body{display:grid;grid-template-columns:710px 1fr;gap:78px;margin-top:75px}
-.pair{display:grid;grid-template-columns:1.25fr .8fr 1fr;border-top:1px solid var(--rule);padding:21px 0;align-items:center;font-size:30px}
+.trade-body{display:grid;grid-template-columns:710px 1fr;gap:78px;margin-top:57px}
+.pair{display:grid;grid-template-columns:1.25fr .8fr 1fr;border-top:1px solid var(--rule);padding:16px 0;align-items:center;font-size:30px}
 .pair>span:not(:first-child){text-align:right;font-size:34px;font-variant-numeric:tabular-nums}
 .pair>span:last-child{font-weight:700;color:var(--mint)}
 .pair:last-child>span:last-child{color:var(--peach)}
 .pair.paired-head{border:none;padding-top:0}
 .pair.paired-head span{font-size:23px;font-weight:400;color:var(--quiet)}
-.trade-body aside{padding-top:46px}
+.trade-body aside{padding-top:57px}
 .trade-body aside p{font-size:26px;color:#d5e0df;margin-top:12px}
 .trade-body aside h3{color:var(--mint)}
-.trade-body aside>div+div{margin-top:38px}
-.trade-body aside>div+div h3{color:var(--peach)}
+.trade-body aside>div+div{margin-top:47px}
 .closing .hero{width:800px}
 .closing .zoom{left:-690px;top:-301px}
 .closing h2{font-size:73px;line-height:1.05;margin-top:75px}
@@ -286,7 +284,7 @@ kbd{font:700 13px var(--sans);color:var(--mint);margin-left:5px}
         <div class="log">
           <div class="action" data-active="0-1"><span class="turn">1</span><h3>Concept</h3>
             <p>Qwen3-VL sends the word “cell” with two positive boxes.</p>
-            <p data-show="1+" class="answer">154 masks pass the acceptance checks.</p>
+            <p data-show="1+" class="answer">154 initial masks are accepted.</p>
           </div>
           <div class="action" data-show="2+" data-active="2-3"><span class="turn">2</span><h3>Positive points</h3>
             <p>Qwen3-VL selects 34 points on the current overlay.</p>
@@ -304,12 +302,12 @@ kbd{font:700 13px var(--sans);color:var(--mint);margin-left:5px}
       <h2>How many points does <em>each image</em> need?</h2>
       <div class="duo">
         <figure>
-          <figcaption><span>Sparse field <small>BV2</small></span><strong><span data-show="0">4 points</span><span data-show="1">3 new masks</span></strong></figcaption>
-          <div class="field" data-field="sparse" data-mode="pair" role="img" aria-label="Sparse BV2 field. Four prompts add three masks."></div>
+          <figcaption><span>Sparse field</span><strong><span data-show="0">4 points</span><span data-show="1">3 new masks</span></strong></figcaption>
+          <div class="field" data-field="sparse" data-mode="pair" role="img" aria-label="Sparse field. Four prompts add three masks."></div>
         </figure>
         <figure>
-          <figcaption><span>Dense field <small>SKOV3</small></span><strong><span data-show="0">34 points</span><span data-show="1">23 new masks</span></strong></figcaption>
-          <div class="field" data-field="dense" data-mode="pair" role="img" aria-label="Dense SKOV3 field. Thirty-four prompts add twenty-three masks."></div>
+          <figcaption><span>Dense field</span><strong><span data-show="0">34 points</span><span data-show="1">23 new masks</span></strong></figcaption>
+          <div class="field" data-field="dense" data-mode="pair" role="img" aria-label="Dense field. Thirty-four prompts add twenty-three masks."></div>
         </figure>
       </div>
       <div class="key"><span class="prior">Initial masks</span><span class="point" data-show="0">Policy points</span><span class="added" data-show="1">New masks</span></div>
@@ -389,7 +387,7 @@ kbd{font:700 13px var(--sans);color:var(--mint);margin-left:5px}
         </div>
         <div class="training-takeaway">
           <p data-show="1">Each <b>concept prompt</b> can use different text and boxes.</p>
-          <p data-show="2">Point reward = <em>Δ SoftAP</em> − <span class="warm">cost per point × number of points</span></p>
+          <p data-show="2"><b>Better segmentation</b> earns higher rewards. Each additional point carries a <span class="warm">small cost.</span></p>
           <p data-show="3">Qwen learns to favor the <b>four sequences above the group mean</b>.</p>
           <p data-show="4" class="update"><span><b>Qwen3-VL</b> updates its LoRA adapters</span>
             <span><svg width="23" height="27" viewBox="0 0 23 27" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="11" width="19" height="14" rx="3"/><path d="M6 11V7a5.5 5.5 0 0 1 11 0v4M11.5 16v4"/></g></svg> SAM 3 stays frozen</span></p>
@@ -411,8 +409,8 @@ kbd{font:700 13px var(--sans);color:var(--mint);margin-left:5px}
           </div>
         </div>
         <div class="target-side">
-          <h3>Held-out evaluation</h3><p>1,512 LIVECell test images</p>
-          <figure><img data-embedded="assets/samples/target.png" alt="Phase-contrast microscopy of SH-SY5Y cells in the LIVECell test set"><figcaption>Phase contrast, SH-SY5Y</figcaption></figure>
+          <h3>Held-out evaluation</h3><p>All 1,512 LIVECell test images</p>
+          <figure><img data-embedded="assets/samples/target.png" alt="Microscopy image of cells from the LIVECell test set"><figcaption>LIVECell test example</figcaption></figure>
         </div>
       </div>
       <p class="source">We excluded LIVECell from oracle construction, training and checkpoint selection.</p>
@@ -433,11 +431,11 @@ kbd{font:700 13px var(--sans);color:var(--mint);margin-left:5px}
           <div class="pair paired-head"><span>LIVECell test set</span><span>SFT</span><span>SFT + GRPO</span></div>
         </div>
         <aside>
-          <div><h3>Individual cells</h3><p>AP improves at both overlap thresholds. The largest gain comes at 75% IoU.</p></div>
-          <div data-show="1+"><h3>Overall foreground</h3><p>Foreground Dice falls slightly. The policy can add masks, but it cannot split a merged mask or remove a false positive.</p></div>
+          <div><h3>Closer matches</h3><p>AP improves at both thresholds. The larger gain comes at 75% IoU, where masks must overlap more closely.</p></div>
+          <div data-show="1+"><h3>More cells recovered</h3><p>At 50% IoU, precision, recall and F1 all improve. Foreground Dice falls slightly.</p></div>
         </aside>
       </div>
-      <p class="source">Cellpose-style AP · Each score is a per-image mean over 1,512 LIVECell test images.</p>
+      <p class="source">Cellpose-style AP · Each score is a mean over all 1,512 LIVECell test images.</p>
     </section>
 
     <section class="slide closing" data-key="close" data-title="Learning to prompt a frozen segmenter">
@@ -445,8 +443,8 @@ kbd{font:700 13px var(--sans);color:var(--mint);margin-left:5px}
         <img data-embedded="assets/fields/concept.png" alt="The opening microscopy image with points indicating missed cells.">
         <div class="prompts" data-points="concept"></div>
       </div></figure>
-      <h2>Learning <em>where to point</em><br>improves segmentation<br>on an unseen dataset</h2>
-      <p class="close-line">The policy reached <strong>0.4771 AP<sub>50</sub></strong> on LIVECell<br>without changing a single weight in SAM 3.</p>
+      <h2>Learning <em>where to point</em><br>improves instance<br>segmentation on LIVECell</h2>
+      <p class="close-line">The policy reached <strong>0.4771 AP<sub>50</sub></strong> without changing<br>a single weight in SAM 3.</p>
       <div class="contact">
         <div><p>Nauman Riaz</p><a href="mailto:nauman.riaz@dfki.de">nauman.riaz@dfki.de</a></div>
         <div><p>Khola Naseem</p><a href="mailto:khola.naseem@dfki.de">khola.naseem@dfki.de</a></div>
@@ -472,7 +470,7 @@ kbd{font:700 13px var(--sans);color:var(--mint);margin-left:5px}
       <h2>What can the policy <em>change?</em></h2>
       <dl>
         <div><dt>First action</dt><dd>A text concept, up to four signed boxes, or both. The prompt needs text or at least one positive box.</dd></div>
-        <div><dt>Refinement</dt><dd>Each action can submit up to 100 positive points. Accepted masks accumulate. The policy cannot revise earlier masks.</dd></div>
+        <div><dt>Refinement</dt><dd>Each action can add masks with up to 100 positive points. The policy cannot split a merged mask or remove a false positive.</dd></div>
         <div><dt>Termination</dt><dd>The episode ends at STOP, five attempted actions, two invalid actions, or two point actions without progress.</dd></div>
         <div><dt>Limits</dt><dd>Iterative prompting takes more time. SAM 3 has a 200-instance output limit. We tested transfer to one target dataset.</dd></div>
       </dl>
@@ -740,7 +738,7 @@ const notes = {
   missed: {
     source: 'Figure 1, method illustration. The original overlay and prompt locations come from the paper. These cells illustrate the interaction.',
     steps: [
-      [22, 'Give the audience time to look for an unmarked cell.',
+      [21, 'Give the audience time to look for an unmarked cell.',
        'Imagine you want a separate mask for every cell. The colored cells already have one. Where would you point next?'],
       [32, 'Reveal the points on the unmarked cells.',
        'You’d probably click on a cell with no color. Now imagine doing that by hand across thousands of images. We want a model to make that decision for us.']
@@ -749,47 +747,47 @@ const notes = {
   loop: {
     source: 'Sections 3.1–3.3 and 5.1. Figure 2b, LIVECell validation image SKOV3_Phase_G4_2_03d00h00m_2. The matching SFT trace records 154 initial predictions, 34 points, 23 additions and STOP.',
     steps: [
-      [44, 'Point out the two overlapping boxes on the right.',
+      [43, 'Point out the two overlapping boxes on the right.',
        'We use a vision-language model, Qwen3-VL, to choose the prompts. Here, it sends SAM 3 the word “cell” and the two overlapping boxes on the right.'],
-      [52, 'Show the first accepted masks.',
-       'SAM 3 draws the masks. We keep its weights fixed. In this image, 154 masks pass our checks.'],
+      [51, 'Show the first accepted masks.',
+       'SAM 3 draws the masks. We keep its weights fixed. Here, we accept 154 initial masks.'],
       [64, 'Direct attention to the central gaps and the 34 points.',
        'Qwen sees the original image, the mask overlay, and how many actions it has left. Notice the gaps near the center. In a single action, it places 34 points.'],
-      [72, 'Follow the peach outlines around the new masks.',
+      [71, 'Follow the peach outlines around the new masks.',
        'The peach outlines show where SAM 3 added new masks. Those 34 points gave us 23 more masks.'],
-      [80, 'Explain why the action budget need not be exhausted.',
+      [79, 'Explain why the action budget need not be exhausted.',
        'That brings the total to 177. The policy stops here, with two actions still available.']
     ]
   },
   fields: {
     source: 'Figure 2a–b. LIVECell validation images BV2_Phase_D4_2_00d00h00m_1 and SKOV3_Phase_G4_2_03d00h00m_2. Matching SFT traces. These examples illustrate the interaction and do not enter the reported test means.',
     steps: [
-      [90, 'Identify both examples as SFT, then compare the left and right fields.',
+      [89, 'Identify both examples as SFT, then compare the left and right fields.',
        'Both examples use our supervised policy. In the sparse field on the left, it chooses just four points instead of 34.'],
-      [97, 'Compare the outlined additions.',
+      [96, 'Compare the outlined additions.',
        'Those four points add three masks. The number of clicks depends on what the first pass missed.']
     ]
   },
   oracle: {
     source: 'Sections 3.4 and 4.2. YeaZ training sample cdc20F9BF_10_crop_1_im.b0, augmentation 00. The initial prompt combines “cell” with a negative box. The oracle then selects point [309, 411] on the normalized grid and stops after the resulting mask. The point qualifies when the gain in SoftAP exceeds its cost.',
     steps: [
-      [105, 'Pause on the dark cell in the center.',
+      [104, 'Pause on the dark cell in the center.',
        'So how do we teach the policy where to point? Look at the dark yeast cell in the center. SAM 3 missed it.'],
-      [116, 'Trace the dashed annotation, then indicate the orange point.',
+      [115, 'Trace the dashed annotation, then indicate the orange point.',
        'The dashed line shows the annotated cell boundary. During training, a program we call the oracle uses that outline to place a point inside the cell.'],
-      [129, 'Explain how the recovered mask gives a training example.',
+      [128, 'Explain how the recovered mask gives a training example.',
        'With that one point, SAM 3 recovers the cell. The score improves, so we keep the click as a training example. The policy learns to predict that point without seeing the annotation.']
     ]
   },
   learn: {
     source: 'Sections 3.3–3.5, 4.2 and 5.1. Equations 4–10. The oracle supplies 23,162 decisions. This recorded HeLa-S3 training group illustrates GRPO. The eight totals sum each sequence’s rewards. We standardize returns within the group and update only Qwen’s LoRA adapters. The point cost is 0.0001 per coordinate.',
     steps: [
-      [138, 'Connect the previous oracle point to supervised fine-tuning.',
+      [137, 'Connect the previous oracle point to supervised fine-tuning.',
        'First comes supervised fine-tuning, or SFT. Qwen learns to imitate the oracle using over 23,000 decisions.'],
-      [144, 'Follow the branches from one training image to eight prompt sequences.',
+      [143, 'Follow the branches from one training image to eight prompt sequences.',
        'Then we use GRPO. The policy tries eight prompt sequences on the same image.'],
-      [150, 'Reveal the total rewards. The equation applies to point actions.',
-       'Better matches between masks and cells earn a reward, and each point has a small cost.'],
+      [150, 'Reveal the total rewards and explain the cost of each additional point.',
+       'Better segmentation earns higher rewards. Each additional point carries a small cost.'],
       [155, 'Compare the sequences with the mean. Mint marks the four above it.',
        'We add up the rewards and favor sequences that score above the group average.'],
       [160, 'Point out which parameters change and which stay frozen.',
@@ -799,35 +797,35 @@ const notes = {
   transfer: {
     source: 'Sections 4.1–4.3 and 5.2. Nine source datasets were public. The authors provided Phase400 on request. Source examples from the CellSAM collection include bact_fluor, DSB, YeastNet and TissueNet. LIVECell test example SHSY5Y_Phase_A10_1_01d00h00m_3. Display contrast adjusted.',
     steps: [
-      [178, 'Move from the varied source examples to the held-out target.',
-       'How well does this transfer to a new dataset? We train and select the policy on ten source datasets. Then we test it on 1,512 phase-contrast images from LIVECell. We never use LIVECell for training or model selection.']
+      [179, 'Emphasize that the evaluation covers all 1,512 LIVECell test images.',
+       'How well does this transfer to a new dataset? We train and select the policy on ten source datasets. We evaluate our policy on the entire LIVECell test set, comprising 1,512 images. We never use LIVECell for training or model selection.']
     ]
   },
   results: {
     source: 'Table 1 and Section 5.3, Equation 11. AP50 is TP divided by TP + FP + FN after one-to-one matching at IoU 0.50, averaged per image. All methods follow the same source training protocol.',
     steps: [
-      [190, 'Use the Cellpose definition of AP. Start with the three source-trained baselines.',
+      [191, 'Use the Cellpose definition of AP. Start with the three source-trained baselines.',
        'We use Cellpose-style AP. We match masks to cells one to one, at an IoU of at least 50 percent. CellSAM leads the baselines at 0.299.'],
-      [195, 'Add the supervised policy.',
+      [196, 'Add the supervised policy.',
        'Imitating the oracle alone brings us to 0.389.'],
-      [205, 'Emphasize the 8.85-point gain over supervised imitation.',
+      [206, 'Emphasize the 8.85-point gain over supervised imitation.',
        'GRPO adds nearly nine AP50 points over imitation alone. Both policies use the same frozen SAM 3.']
     ]
   },
   trade: {
-    source: 'Table 1 and Sections 5.4 and 6. Cellpose-style AP75 uses the stricter 0.75 IoU threshold. Foreground Dice measures union overlap. Count MAE is lowest for CellSAM at 155.41.',
+    source: 'Table 1 and Sections 5.3, 5.4 and 6. AP75 uses the stricter 0.75 IoU threshold. Precision, recall and F1 use 0.50 IoU. Foreground Dice measures overlap of the two foreground regions.',
     steps: [
-      [214, 'Use the stricter overlap threshold to explain the gain.',
-       'At 75 percent IoU, the score rises from 0.20 to 0.32. F1 improves too.'],
-      [225, 'Acknowledge the trade-off in foreground Dice.',
-       'Foreground Dice drops slightly. We get better matches for individual cells, but the policy has a limit. It can add a mask. It can’t split a merged one.']
+      [216, 'Use the stricter overlap threshold to explain the gain.',
+       'The AP gain is larger at the stricter threshold. At 75 percent IoU, AP rises from 0.20 to 0.32.'],
+      [226, 'Show precision, recall and F1 at 50% IoU, then acknowledge the small decrease in foreground Dice.',
+       'At 50 percent IoU, precision, recall and F1 all improve. The trade-off is a small drop in foreground Dice.']
     ]
   },
   close: {
     source: 'Conclusion, Table 1 and Figure 1. The transfer experiment evaluates one held-out target dataset.',
     steps: [
       [240, 'Pause on the closing contacts. Press Q only for discussion.',
-       'Our results show that a model can learn where to point, transfer that skill to an unseen dataset, and improve cell segmentation without changing a single weight in SAM 3. Thank you.']
+       'Learning where to point improves instance segmentation on LIVECell. Our policy transfers to this held-out dataset without changing a single weight in SAM 3. Thank you.']
     ]
   },
   table: {
@@ -1188,9 +1186,9 @@ if (typeof module !== 'undefined') module.exports = notes;
        <div class="rail"><span class="fill" style="width:${200*Number(value)}%"></span>
        <b class="value" style="left:${200*Number(value)}%">${value}</b></div>
      </div>`).join('');
-  const labels = ['AP<sub>50</sub>','AP<sub>75</sub>','F1<sub>50</sub>','Foreground Dice'];
-  $('.pairs').insertAdjacentHTML('beforeend', [1,2,5,6].map((c,i) =>
-    `<div class="pair" data-show="${i===3?1:0}+"><span>${labels[i]}</span><span>${results[3][c]}</span><span>${results[4][c]}</span></div>`).join(''));
+  const labels = ['AP<sub>50</sub>','AP<sub>75</sub>','Precision<sub>50</sub>','Recall<sub>50</sub>','F1<sub>50</sub>','Foreground Dice'];
+  $('.pairs').insertAdjacentHTML('beforeend', labels.map((label,i) =>
+    `<div class="pair" data-show="${i===5?1:0}+"><span>${label}</span><span>${results[3][i+1]}</span><span>${results[4][i+1]}</span></div>`).join(''));
   $('.metrics tbody').innerHTML = results.map(row => '<tr>'+row.map((v,j) => {
     const best = j>0 && Number(v) === (j===8?Math.min:Math.max)(...results.map(r=>Number(r[j])));
     return `<td class="${best?'best':''}">${v}</td>`;
